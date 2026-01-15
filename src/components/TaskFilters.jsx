@@ -7,19 +7,25 @@ function TaskFilters({ filter, setFilter, itemsLeft, clearCompleted }) {
     <div className="task-filters-container">
       <div className="filter-buttons">
         <button
-          className={`filter-button ${filter === "all" ? "active" : ""}`}
+          className={`filter-button ${
+            filter === "all" ? "active btn-all-active" : ""
+          }`}
           onClick={() => setFilter("all")}
         >
           All
         </button>
         <button
-          className={`filter-button ${filter === "active" ? "active" : ""}`}
+          className={`filter-button ${
+            filter === "active" ? "active btn-active-active" : ""
+          }`}
           onClick={() => setFilter("active")}
         >
           Active
         </button>
         <button
-          className={`filter-button ${filter === "completed" ? "active" : ""}`}
+          className={`filter-button ${
+            filter === "completed" ? "active btn-completed-active" : ""
+          }`}
           onClick={() => setFilter("completed")}
         >
           Completed

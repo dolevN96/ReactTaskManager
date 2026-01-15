@@ -6,11 +6,16 @@
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .task-list-empty {
   text-align: center;
-  color: #999;
+  color: #bbb;
   font-size: 18px;
-  padding: 40px 20px;
+  padding: 60px 30px;
+  font-weight: 300;
+  line-height: 1.6;
 }

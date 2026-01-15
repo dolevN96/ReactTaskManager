@@ -26,7 +26,7 @@ function TaskItem({ task, deleteTask, toggleTask, editTask }) {
   };
 
   return (
-    <li className="task-item">
+    <li className={`task-item ${task.completed ? "task-item-completed" : ""}`}>
       <div className="task-item-content">
         <input
           type="checkbox"
