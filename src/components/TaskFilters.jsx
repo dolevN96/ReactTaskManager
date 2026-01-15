@@ -1,6 +1,8 @@
 import "./TaskFilters.css";
 
 function TaskFilters({ filter, setFilter, itemsLeft, clearCompleted }) {
+  const itemsText = itemsLeft === 1 ? "item left" : "items left";
+
   return (
     <div className="task-filters-container">
       <div className="filter-buttons">
@@ -24,7 +26,9 @@ function TaskFilters({ filter, setFilter, itemsLeft, clearCompleted }) {
         </button>
       </div>
       <div className="filters-info">
-        <span className="items-left">{itemsLeft} items left</span>
+        <span className="items-left">
+          {itemsLeft} {itemsText}
+        </span>
         <button className="clear-completed-btn" onClick={clearCompleted}>
           Clear Completed
         </button>
