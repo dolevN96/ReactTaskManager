@@ -53,6 +53,12 @@ The project was developed following a structured version control workflow to ens
 - **Step 4.5+**: UI/UX enhancements including semantic coloring and design psychology.
 - **Step 5**: **Final polish, comprehensive documentation (README), and project submission preparation**.
 
+## ⚠️ Known Limitations & Potential Bugs
+
+- **Data Refresh**: Since we use `localStorage`, the data is specific to the browser and device used. It does not sync across different computers.
+- **Input Validation**: The app prevents empty tasks, but does not limit the maximum length of a task description.
+- **No Known Bugs**: The application has been tested for all core CRUD operations and filtering logic.
+
 ## 🛠️ Technical Stack
 
 - **Framework**: React 19 (Functional Components & Hooks).
