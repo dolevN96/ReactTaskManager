@@ -1,12 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import TaskInput from "./components/TaskInput";
 import TaskList from "./components/TaskList";
 import TaskFilters from "./components/TaskFilters";
 import "./App.css";
 
 function App() {
-  const [tasks, setTasks] = useState([]);
+  const [tasks, setTasks] = useState(() => {
+    const savedTasks = localStorage.getItem("tasks");
+    return savedTasks ? JSON.parse(savedTasks) : [];
+  });
   const [filter, setFilter] = useState("all");
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
 
   const addTask = (text) => {
     const newTask = {
@@ -37,6 +44,12 @@ function App() {
     );
   };
 
+  const clearCompleted = () => {
+    setTasks(tasks.filter((task) => !task.completed));
+  };
+
+  const itemsLeft = tasks.filter((task) => !task.completed).length;
+
   const getFilteredTasks = () => {
     if (filter === "active") {
       return tasks.filter((task) => !task.completed);
@@ -51,7 +64,12 @@ function App() {
       <div className="app-container">
         <h1>Task Manager</h1>
         <TaskInput addTask={addTask} />
-        <TaskFilters filter={filter} setFilter={setFilter} />
+        <TaskFilters
+          filter={filter}
+          setFilter={setFilter}
+          itemsLeft={itemsLeft}
+          clearCompleted={clearCompleted}
+        />
         <TaskList
           tasks={getFilteredTasks()}
           deleteTask={deleteTask}
