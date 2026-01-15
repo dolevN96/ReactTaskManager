@@ -40,30 +40,34 @@ src/
  ├── App.jsx           # Main logic and State management
  ├── App.css           # Global layout and theme
  └── main.jsx          # React entry point
+```
 
 ## 📈 Development Roadmap
-The project was developed following a structured version control workflow to ensure code quality and logical progression:
+
+The project was developed following a structured version control workflow to ensure logical progression:
 
 - **Step 1**: Initial project setup using React 19 and Vite.
-- **Step 2**: Implementation of core state management and CRUD functionality (Add, Delete, Toggle).
+- **Step 2**: Implementation of core state management and CRUD functionality.
 - **Step 3**: Decomposing the UI into modular, reusable components.
 - **Step 4**: Implementing data persistence using the `localStorage` API.
-- **Step 4.5+**: UI/UX enhancements including semantic coloring, focus states, and design psychology principles.
+- **Step 4.5+**: UI/UX enhancements including semantic coloring and design psychology.
 - **Step 5**: **Final polish, comprehensive documentation (README), and project submission preparation**.
 
 ## 🛠️ Technical Stack
-* **Framework**: React 19 (Functional Components & Hooks).
-* **Build Tool**: Vite.
-* **Styling**: Plain CSS (Separate modules per component).
-* **Persistence**: `localStorage` with `JSON` serialization and Lazy Initializers.
 
-💻 Installation & Setup
-Clone the repository.
-Install dependencies:
-Bash
-npm install
+- **Framework**: React 19 (Functional Components & Hooks).
+- **Build Tool**: Vite.
+- **Styling**: Plain CSS (Separate modules per component).
+- **Persistence**: `localStorage` with `JSON` serialization and Lazy Initializers.
 
-Run the development server:
-Bash
-npm run dev
-```
+## 💻 Installation & Setup
+
+1. **Clone the repository**.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
