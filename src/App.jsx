@@ -1,7 +1,12 @@
 import { useState } from "react";
+import TaskInput from "./components/TaskInput";
+import TaskList from "./components/TaskList";
+import TaskFilters from "./components/TaskFilters";
+import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
+  const [filter, setFilter] = useState("all");
 
   const addTask = (text) => {
     const newTask = {
@@ -32,9 +37,28 @@ function App() {
     );
   };
 
+  const getFilteredTasks = () => {
+    if (filter === "active") {
+      return tasks.filter((task) => !task.completed);
+    } else if (filter === "completed") {
+      return tasks.filter((task) => task.completed);
+    }
+    return tasks;
+  };
+
   return (
     <div className="App">
-      <h1>Task Manager</h1>
+      <div className="app-container">
+        <h1>Task Manager</h1>
+        <TaskInput addTask={addTask} />
+        <TaskFilters filter={filter} setFilter={setFilter} />
+        <TaskList
+          tasks={getFilteredTasks()}
+          deleteTask={deleteTask}
+          toggleTask={toggleTask}
+          editTask={editTask}
+        />
+      </div>
     </div>
   );
 }
